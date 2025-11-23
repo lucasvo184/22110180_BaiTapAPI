@@ -1,0 +1,28 @@
+type Query {
+    products: [Product]
+    product(id: ID!): Product
+    productsByCategory(categoryId: ID!): [Product]
+    topSellingProducts: [Product]
+    recentProducts: [Product]
+    categories: [Category]
+    category(id: ID!): Category
+}
+
+type Product {
+    id: ID!
+    name: String!
+    description: String
+    price: Float!
+    quantity: Int!
+    soldQuantity: Int!
+    category: Category!
+    createdAt: String!
+}
+
+type Category {
+    id: ID!
+    name: String!
+    description: String
+    products: [Product]
+}
+
